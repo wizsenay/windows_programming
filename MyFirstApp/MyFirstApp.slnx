@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../VbPrinterLibrary/VbPrinterLibrary.vbproj" Id="8aaaefe2-bb9f-4d2f-8cda-bf07b820f6d2" />
+  <Project Path="MyFirstApp.csproj" />
+</Solution>

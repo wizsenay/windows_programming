@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="QuickDate/QuickDate.csproj" />
+  <Project Path="QuickTest/QuickTest.csproj" />
+</Solution>

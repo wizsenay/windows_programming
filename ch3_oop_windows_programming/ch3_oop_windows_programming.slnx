@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../ch4_Exception_Handling/ch4_Exception_Handling.csproj" Id="b820221d-d38a-4df5-912a-4b13560887f5" />
+  <Project Path="../Windows_programming/ch2_basic_syntax_wondows_programming.csproj" />
+  <Project Path="../WinFormsApp1/Calculator.csproj" />
+  <Project Path="ch3_oop_windows_programming.csproj" />
+</Solution>
