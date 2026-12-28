@@ -5,6 +5,12 @@ namespace WinFormsApp1
         public calculator()
         {
             InitializeComponent();
+
+            cmbCategory.Items.Add("Basic Arithmetic");
+            cmbCategory.Items.Add("Trigonometry");
+            cmbCategory.Items.Add("Powers and Logarithms");
+
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -33,8 +39,8 @@ namespace WinFormsApp1
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
+        { 
+            
         }
 
         private void btnSub_Click_Click(object sender, EventArgs e)
@@ -65,6 +71,292 @@ namespace WinFormsApp1
             double result = num1 / num2;
 
             textAnswer.Text = result.ToString();
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void secondNumber_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            string category = cmbCategory.SelectedItem?.ToString();
+            string operation = cmbOperation.SelectedItem?.ToString();
+
+            if (string.IsNullOrEmpty(category))
+            {
+                MessageBox.Show("Please select a category!");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(operation))
+            {
+                MessageBox.Show("Please select an operation!");
+                return;
+            }
+
+            if (!double.TryParse(firstNumber.Text, out double num1))
+            {
+                MessageBox.Show("Please enter a valid first number!");
+                return;
+            }
+
+            bool needsSecondNumber =
+                category == "Basic Arithmetic" ||
+                operation == "xʸ" ||
+                operation == "ʸ√x";
+
+            double num2 = 0;
+
+            if (needsSecondNumber)
+            {
+                if (!double.TryParse(secondNumber.Text, out num2))
+                {
+                    MessageBox.Show("Please enter a valid second number!");
+                    return;
+                }
+            }
+
+            double result = 0;
+
+            try
+            {
+                if (category == "Basic Arithmetic")
+                {
+                    result = basicArithmetic(operation, num1, num2);
+                }
+                else if (category == "Trigonometry")
+                {
+                    result = trigonometry(operation, num1);
+                }
+                else if (category == "Powers and Logarithms")
+                {
+                    result = powersAndLogarithms(operation, num1, num2);
+                }
+
+                textAnswer.Text = result.ToString();
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+
+        public static double basicArithmetic(string operation, double num1, double num2)
+        {                                    
+            double result = 0;
+
+            switch (operation)
+            {
+                case "+":
+                    result = num1 + num2;
+                    break;
+
+                case "-":
+                    result = num1 - num2;
+                    break;
+
+                case "*":
+                    result = num1 * num2;
+                    break;
+
+                case "/":
+                    if (num2 == 0)
+                    {
+                        MessageBox.Show("Cannot divide by zero!");
+                        return 0;
+                    }
+
+                    result = num1 / num2;
+                    break;
+
+                case "%":
+                    if (num2 == 0)
+                    {
+                        MessageBox.Show("Cannot calculate modulus by zero!");
+                        return 0;
+                    }
+
+                    result = num1 % num2;
+                    break;
+
+                default:
+                    MessageBox.Show("This operation is not implemented yet!");
+                    break;
+            }
+
+            return result;
+        }
+
+
+        public static double trigonometry(string operation, double angle)
+        {
+            // Convert degrees to radians
+            double radians = angle * Math.PI / 180.0;
+
+            switch (operation)
+            {
+                case "sin":
+                    return Math.Sin(radians);
+
+                case "cos":
+                    return Math.Cos(radians);
+
+                case "tan":
+                    if (Math.Abs(Math.Cos(radians)) < 1e-12)
+                        throw new ArgumentException("Tangent is undefined at this angle!");
+
+                    return Math.Tan(radians);
+
+                case "ctan":
+                    if (Math.Abs(Math.Sin(radians)) < 1e-12)
+                        throw new ArgumentException("Cotangent is undefined at this angle!");
+
+                    return Math.Cos(radians) / Math.Sin(radians);
+
+                default:
+                    throw new ArgumentException("Unknown trigonometric operation!");
+            }
+        }
+
+
+        public static double powersAndLogarithms(
+            string operation, double num1, double num2)
+        {
+            switch (operation)
+            {
+                case "xʸ":
+                    return Math.Pow(num1, num2);
+
+                case "ʸ√x":
+
+                    if (num2 == 0)
+                        throw new ArgumentException("Root degree cannot be zero!");
+
+                    if (num1 == 0 && num2 < 0)
+                        throw new ArgumentException("Cannot calculate this root!");
+
+                    // Handle negative numbers with odd integer roots
+                    if (num1 < 0)
+                    {
+                        if (num2 % 2 != 0 && num2 == Math.Truncate(num2))
+                            return -Math.Pow(-num1, 1.0 / num2);
+
+                        throw new ArgumentException(
+                            "Negative numbers require an odd integer root degree!");
+                    }
+
+                    return Math.Pow(num1, 1.0 / num2);
+
+                case "log₁₀":
+                    if (num1 <= 0)
+                        throw new ArgumentException("Logarithm requires a positive number!");
+
+                    return Math.Log10(num1);
+
+                case "ln":
+                    if (num1 <= 0)
+                        throw new ArgumentException("Natural logarithm requires a positive number!");
+
+                    return Math.Log(num1);
+
+                default:
+                    throw new ArgumentException("Unknown mathematical operation!");
+            }
+        }
+
+
+        private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cmbOperation.Items.Clear();
+            if (cmbCategory.SelectedIndex == 0)
+            {
+
+                cmbOperation.Items.Add("+");
+                cmbOperation.Items.Add("-");
+                cmbOperation.Items.Add("*");
+                cmbOperation.Items.Add("/");
+                cmbOperation.Items.Add("%");
+            }
+            else if (cmbCategory.SelectedIndex == 1)
+            {
+
+                cmbOperation.Items.Add("sin");
+                cmbOperation.Items.Add("cos");
+                cmbOperation.Items.Add("tan");
+                cmbOperation.Items.Add("cot");
+            }
+            else if (cmbCategory.SelectedIndex == 2)
+            {
+
+                cmbOperation.Items.Add("xʸ");
+                cmbOperation.Items.Add("ʸ√x");
+                cmbOperation.Items.Add("log₁₀");
+                cmbOperation.Items.Add("ln");
+            }
+        }
+
+        private void cmbOperation_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbOperation.SelectedIndex == -1)
+                return;
+
+            firstNumber.Clear();
+            secondNumber.Clear();
+            textAnswer.Clear();
+
+            string operation = cmbOperation.SelectedItem.ToString();
+
+            bool needsSecondNumber =
+                operation == "+" ||
+                operation == "-" ||
+                operation == "*" ||
+                operation == "/" ||
+                operation == "%" ||
+                operation == "xʸ" ||
+                operation == "ʸ√x";
+
+            lblSecondNumber.Visible = needsSecondNumber;            
+            secondNumber.Visible = needsSecondNumber;
+
+            if (operation == "sin" || operation == "cos" ||
+                operation == "tan" || operation == "ctan")
+            {
+                lblFirstNumber.Text = "Angle (degrees)";
+            }
+            else if (operation == "xʸ")
+            {
+                lblFirstNumber.Text = "Base (x)";
+                lblSecondNumber.Text = "Exponent (y)";
+            }
+            else if (operation == "ʸ√x")
+            {
+                lblFirstNumber.Text = "Number (x)";
+                lblSecondNumber.Text = "Root degree (y)";
+            }
+            else
+            {
+                lblFirstNumber.Text = "Number";
+                lblSecondNumber.Text = "Second Number";
+            }
         }
     }
 }

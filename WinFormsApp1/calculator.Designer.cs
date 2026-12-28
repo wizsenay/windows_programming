@@ -28,125 +28,147 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnAdd_Click = new Button();
-            btnSub_Click = new Button();
-            btnMul_Click = new Button();
-            btnDiv_Click = new Button();
             firstNumber = new TextBox();
-            label1 = new Label();
-            label2 = new Label();
             secondNumber = new TextBox();
-            label3 = new Label();
+            lblResult = new Label();
             textAnswer = new TextBox();
+            lblCatagory = new Label();
+            cmbCategory = new ComboBox();
+            lblOperation = new Label();
+            cmbOperation = new ComboBox();
+            lblFirstNumber = new Label();
+            lblSecondNumber = new Label();
+            btnCalculate = new Button();
+            btnClear = new Button();
             SuspendLayout();
-            // 
-            // btnAdd_Click
-            // 
-            btnAdd_Click.Location = new Point(331, 391);
-            btnAdd_Click.Name = "btnAdd_Click";
-            btnAdd_Click.Size = new Size(112, 34);
-            btnAdd_Click.TabIndex = 0;
-            btnAdd_Click.Text = "+";
-            btnAdd_Click.UseVisualStyleBackColor = true;
-            btnAdd_Click.Click += button1_Click;
-            // 
-            // btnSub_Click
-            // 
-            btnSub_Click.Location = new Point(509, 391);
-            btnSub_Click.Name = "btnSub_Click";
-            btnSub_Click.Size = new Size(112, 34);
-            btnSub_Click.TabIndex = 1;
-            btnSub_Click.Text = "––";
-            btnSub_Click.UseVisualStyleBackColor = true;
-            btnSub_Click.Click += btnSub_Click_Click;
-            // 
-            // btnMul_Click
-            // 
-            btnMul_Click.Location = new Point(682, 391);
-            btnMul_Click.Name = "btnMul_Click";
-            btnMul_Click.Size = new Size(112, 34);
-            btnMul_Click.TabIndex = 2;
-            btnMul_Click.Text = "×";
-            btnMul_Click.UseVisualStyleBackColor = true;
-            btnMul_Click.Click += btnMul_Click_Click;
-            // 
-            // btnDiv_Click
-            // 
-            btnDiv_Click.Location = new Point(843, 391);
-            btnDiv_Click.Name = "btnDiv_Click";
-            btnDiv_Click.Size = new Size(112, 34);
-            btnDiv_Click.TabIndex = 3;
-            btnDiv_Click.Text = "÷";
-            btnDiv_Click.UseVisualStyleBackColor = true;
-            btnDiv_Click.Click += btnDiv_Click_Click;
             // 
             // firstNumber
             // 
-            firstNumber.Location = new Point(509, 155);
+            firstNumber.Location = new Point(317, 439);
             firstNumber.Name = "firstNumber";
-            firstNumber.Size = new Size(256, 31);
+            firstNumber.Size = new Size(182, 31);
             firstNumber.TabIndex = 4;
             firstNumber.TextChanged += textBox1_TextChanged;
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(395, 158);
-            label1.Name = "label1";
-            label1.Size = new Size(92, 25);
-            label1.TabIndex = 5;
-            label1.Text = "Numbre 1";
-            label1.Click += label1_Click;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(395, 255);
-            label2.Name = "label2";
-            label2.Size = new Size(92, 25);
-            label2.TabIndex = 7;
-            label2.Text = "Number 2";
-            label2.Click += label2_Click;
-            // 
             // secondNumber
             // 
-            secondNumber.Location = new Point(509, 255);
+            secondNumber.Location = new Point(595, 439);
             secondNumber.Name = "secondNumber";
-            secondNumber.Size = new Size(256, 31);
+            secondNumber.Size = new Size(182, 31);
             secondNumber.TabIndex = 6;
+            secondNumber.TextChanged += secondNumber_TextChanged;
             // 
-            // label3
+            // lblResult
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(428, 491);
-            label3.Name = "label3";
-            label3.Size = new Size(70, 25);
-            label3.TabIndex = 9;
-            label3.Text = "Answer";
+            lblResult.AutoSize = true;
+            lblResult.Location = new Point(329, 598);
+            lblResult.Name = "lblResult";
+            lblResult.Size = new Size(59, 25);
+            lblResult.TabIndex = 9;
+            lblResult.Text = "Result";
             // 
             // textAnswer
             // 
-            textAnswer.Location = new Point(509, 488);
+            textAnswer.Location = new Point(417, 592);
             textAnswer.Name = "textAnswer";
             textAnswer.Size = new Size(256, 31);
             textAnswer.TabIndex = 8;
             // 
-            // Form1
+            // lblCatagory
+            // 
+            lblCatagory.AutoSize = true;
+            lblCatagory.Location = new Point(452, 130);
+            lblCatagory.Name = "lblCatagory";
+            lblCatagory.Size = new Size(169, 25);
+            lblCatagory.TabIndex = 10;
+            lblCatagory.Text = "Operation Catagory";
+            lblCatagory.Click += label4_Click;
+            // 
+            // cmbCategory
+            // 
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbCategory.FormattingEnabled = true;
+            cmbCategory.Location = new Point(452, 177);
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.Size = new Size(182, 33);
+            cmbCategory.TabIndex = 11;
+            cmbCategory.SelectedIndexChanged += cmbCategory_SelectedIndexChanged;
+            // 
+            // lblOperation
+            // 
+            lblOperation.AutoSize = true;
+            lblOperation.Location = new Point(452, 244);
+            lblOperation.Name = "lblOperation";
+            lblOperation.Size = new Size(143, 25);
+            lblOperation.TabIndex = 12;
+            lblOperation.Text = "Select Operation";
+            lblOperation.Click += label4_Click_1;
+            // 
+            // cmbOperation
+            // 
+            cmbOperation.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbOperation.FormattingEnabled = true;
+            cmbOperation.Location = new Point(452, 301);
+            cmbOperation.Name = "cmbOperation";
+            cmbOperation.Size = new Size(182, 33);
+            cmbOperation.TabIndex = 13;
+            cmbOperation.SelectedIndexChanged += cmbOperation_SelectedIndexChanged;
+            // 
+            // lblFirstNumber
+            // 
+            lblFirstNumber.AutoSize = true;
+            lblFirstNumber.Location = new Point(317, 395);
+            lblFirstNumber.Name = "lblFirstNumber";
+            lblFirstNumber.Size = new Size(115, 25);
+            lblFirstNumber.TabIndex = 14;
+            lblFirstNumber.Text = "First Number";
+            // 
+            // lblSecondNumber
+            // 
+            lblSecondNumber.AutoSize = true;
+            lblSecondNumber.Location = new Point(595, 395);
+            lblSecondNumber.Name = "lblSecondNumber";
+            lblSecondNumber.Size = new Size(151, 25);
+            lblSecondNumber.TabIndex = 15;
+            lblSecondNumber.Text = "Secound Number";
+            // 
+            // btnCalculate
+            // 
+            btnCalculate.Location = new Point(387, 498);
+            btnCalculate.Name = "btnCalculate";
+            btnCalculate.Size = new Size(112, 34);
+            btnCalculate.TabIndex = 16;
+            btnCalculate.Text = "Calculate";
+            btnCalculate.UseVisualStyleBackColor = true;
+            btnCalculate.Click += button1_Click_1;
+            // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(574, 498);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(112, 34);
+            btnClear.TabIndex = 17;
+            btnClear.Text = "Clear";
+            btnClear.UseVisualStyleBackColor = true;
+            // 
+            // calculator
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1143, 705);
-            Controls.Add(label3);
+            Controls.Add(btnClear);
+            Controls.Add(btnCalculate);
+            Controls.Add(lblSecondNumber);
+            Controls.Add(lblFirstNumber);
+            Controls.Add(cmbOperation);
+            Controls.Add(lblOperation);
+            Controls.Add(cmbCategory);
+            Controls.Add(lblCatagory);
+            Controls.Add(lblResult);
             Controls.Add(textAnswer);
-            Controls.Add(label2);
             Controls.Add(secondNumber);
-            Controls.Add(label1);
             Controls.Add(firstNumber);
-            Controls.Add(btnDiv_Click);
-            Controls.Add(btnMul_Click);
-            Controls.Add(btnSub_Click);
-            Controls.Add(btnAdd_Click);
-            Name = "Form1";
+            Name = "calculator";
             Text = "Form1";
             Load += Form1_Load;
             ResumeLayout(false);
@@ -154,16 +176,17 @@
         }
 
         #endregion
-
-        private Button btnAdd_Click;
-        private Button btnSub_Click;
-        private Button btnMul_Click;
-        private Button btnDiv_Click;
         private TextBox firstNumber;
-        private Label label1;
-        private Label label2;
         private TextBox secondNumber;
-        private Label label3;
+        private Label lblResult;
         private TextBox textAnswer;
+        private Label lblCatagory;
+        private ComboBox cmbCategory;
+        private Label lblOperation;
+        private ComboBox cmbOperation;
+        private Label lblFirstNumber;
+        private Label lblSecondNumber;
+        private Button btnCalculate;
+        private Button btnClear;
     }
 }
