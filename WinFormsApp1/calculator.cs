@@ -27,20 +27,11 @@ namespace WinFormsApp1
 
             textAnswer.Text = result.ToString();
         }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
+       
 
         private void textBox1_TextChanged(object sender, EventArgs e)
-        { 
-            
+        {
+
         }
 
         private void btnSub_Click_Click(object sender, EventArgs e)
@@ -161,7 +152,7 @@ namespace WinFormsApp1
 
 
         public static double basicArithmetic(string operation, double num1, double num2)
-        {                                    
+        {
             double result = 0;
 
             switch (operation)
@@ -226,7 +217,7 @@ namespace WinFormsApp1
 
                     return Math.Tan(radians);
 
-                case "ctan":
+                case "cot":
                     if (Math.Abs(Math.Sin(radians)) < 1e-12)
                         throw new ArgumentException("Cotangent is undefined at this angle!");
 
@@ -334,7 +325,7 @@ namespace WinFormsApp1
                 operation == "xʸ" ||
                 operation == "ʸ√x";
 
-            lblSecondNumber.Visible = needsSecondNumber;            
+            lblSecondNumber.Visible = needsSecondNumber;
             secondNumber.Visible = needsSecondNumber;
 
             if (operation == "sin" || operation == "cos" ||
@@ -358,5 +349,25 @@ namespace WinFormsApp1
                 lblSecondNumber.Text = "Second Number";
             }
         }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {            
+            firstNumber.Clear();
+            secondNumber.Clear();
+            
+            textAnswer.Clear();
+            
+            cmbCategory.SelectedIndex = -1;
+            cmbOperation.Items.Clear();
+            
+            lblFirstNumber.Text = "Number";
+            lblSecondNumber.Text = "Second Number";
+            
+            secondNumber.Visible = false;
+            lblSecondNumber.Visible = false;
+            
+            firstNumber.Focus();
+        }
+
     }
 }
