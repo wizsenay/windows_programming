@@ -9,7 +9,14 @@ namespace WinFormsApp1
             cmbCategory.Items.Add("Basic Arithmetic");
             cmbCategory.Items.Add("Trigonometry");
             cmbCategory.Items.Add("Powers and Logarithms");
+            cmbCategory.Items.Add("Unit converter");
 
+
+            lblFrom.Visible = false;
+            cmbFrom.Visible = false;
+
+            lblTo.Visible = false;
+            cmbTo.Visible = false;
 
         }
 
@@ -27,7 +34,7 @@ namespace WinFormsApp1
 
             textAnswer.Text = result.ToString();
         }
-       
+
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
@@ -140,6 +147,12 @@ namespace WinFormsApp1
                 else if (category == "Powers and Logarithms")
                 {
                     result = powersAndLogarithms(operation, num1, num2);
+                }
+                else if (category == "Unit converter")
+                {
+                    string fromUnit = cmbFrom.SelectedItem?.ToString();
+                    string toUnit = cmbTo.SelectedItem?.ToString();
+                    
                 }
 
                 textAnswer.Text = result.ToString();
@@ -278,6 +291,12 @@ namespace WinFormsApp1
         private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
             cmbOperation.Items.Clear();
+            lblFrom.Visible = false;
+            cmbFrom.Visible = false;
+
+            lblTo.Visible = false;
+            cmbTo.Visible = false;
+            
             if (cmbCategory.SelectedIndex == 0)
             {
 
@@ -303,7 +322,22 @@ namespace WinFormsApp1
                 cmbOperation.Items.Add("log₁₀");
                 cmbOperation.Items.Add("ln");
             }
+            else if (cmbCategory.SelectedIndex == 3)
+            {               
+
+                lblFrom.Visible = true;
+                cmbFrom.Visible = true;
+
+                lblTo.Visible = true;
+                cmbTo.Visible = true;
+
+                cmbOperation.Items.Add("Length");
+                cmbOperation.Items.Add("Mass");
+                cmbOperation.Items.Add("Temperature");
+                cmbOperation.Items.Add("Time");                
+            }
         }
+
 
         private void cmbOperation_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -328,8 +362,10 @@ namespace WinFormsApp1
             lblSecondNumber.Visible = needsSecondNumber;
             secondNumber.Visible = needsSecondNumber;
 
+            
+
             if (operation == "sin" || operation == "cos" ||
-                operation == "tan" || operation == "ctan")
+                operation == "tan" || operation == "cot")
             {
                 lblFirstNumber.Text = "Angle (degrees)";
             }
@@ -343,31 +379,92 @@ namespace WinFormsApp1
                 lblFirstNumber.Text = "Number (x)";
                 lblSecondNumber.Text = "Root degree (y)";
             }
+            else if (cmbCategory.SelectedIndex == 3)
+            {
+                lblFirstNumber.Text = "Enter Value";
+                loadUnits(cmbOperation.SelectedItem.ToString());
+            }
             else
             {
-                lblFirstNumber.Text = "Number";
+                lblFirstNumber.Text = "Frist Number";
                 lblSecondNumber.Text = "Second Number";
             }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
-        {            
+        {
             firstNumber.Clear();
             secondNumber.Clear();
-            
+
             textAnswer.Clear();
-            
+
             cmbCategory.SelectedIndex = -1;
             cmbOperation.Items.Clear();
-            
+
             lblFirstNumber.Text = "Number";
             lblSecondNumber.Text = "Second Number";
-            
+
             secondNumber.Visible = false;
             lblSecondNumber.Visible = false;
-            
+
             firstNumber.Focus();
         }
 
+
+        private void loadUnits(string conversionType)
+        {
+            cmbFrom.Items.Clear();
+            cmbTo.Items.Clear();
+
+            if (conversionType == "Length")
+            {
+                cmbFrom.Items.AddRange(new object[]
+                {
+            "Meter", "Kilometer", "Centimeter",
+            "Millimeter", "Mile", "Foot"
+                });
+            }
+            else if (conversionType == "Mass")
+            {
+                cmbFrom.Items.AddRange(new object[]
+                {
+            "Kilogram", "Gram", "Milligram", "Pound"
+                });
+            }
+            else if (conversionType == "Temperature")
+            {
+                cmbFrom.Items.AddRange(new object[]
+                {
+            "Celsius", "Fahrenheit", "Kelvin"
+                });
+            }
+            else if (conversionType == "Time")
+            {
+                cmbFrom.Items.AddRange(new object[]
+                {
+            "Second", "Minute", "Hour", "Day"
+                });
+            }
+
+            // Copy the same units into the destination ComboBox
+            foreach (var unit in cmbFrom.Items)
+            {
+                cmbTo.Items.Add(unit);
+            }
+
+            cmbFrom.SelectedIndex = -1;
+            cmbTo.SelectedIndex = -1;
+        }
+
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbFrom_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -40,11 +40,15 @@
             lblSecondNumber = new Label();
             btnCalculate = new Button();
             btnClear = new Button();
+            cmbTo = new ComboBox();
+            cmbFrom = new ComboBox();
+            lblFrom = new Label();
+            lblTo = new Label();
             SuspendLayout();
             // 
             // firstNumber
             // 
-            firstNumber.Location = new Point(317, 439);
+            firstNumber.Location = new Point(387, 350);
             firstNumber.Name = "firstNumber";
             firstNumber.Size = new Size(182, 31);
             firstNumber.TabIndex = 4;
@@ -52,7 +56,7 @@
             // 
             // secondNumber
             // 
-            secondNumber.Location = new Point(595, 439);
+            secondNumber.Location = new Point(613, 350);
             secondNumber.Name = "secondNumber";
             secondNumber.Size = new Size(182, 31);
             secondNumber.TabIndex = 6;
@@ -61,7 +65,7 @@
             // lblResult
             // 
             lblResult.AutoSize = true;
-            lblResult.Location = new Point(329, 598);
+            lblResult.Location = new Point(379, 578);
             lblResult.Name = "lblResult";
             lblResult.Size = new Size(59, 25);
             lblResult.TabIndex = 9;
@@ -69,7 +73,7 @@
             // 
             // textAnswer
             // 
-            textAnswer.Location = new Point(417, 592);
+            textAnswer.Location = new Point(452, 572);
             textAnswer.Name = "textAnswer";
             textAnswer.Size = new Size(256, 31);
             textAnswer.TabIndex = 8;
@@ -77,7 +81,7 @@
             // lblCatagory
             // 
             lblCatagory.AutoSize = true;
-            lblCatagory.Location = new Point(452, 130);
+            lblCatagory.Location = new Point(489, 121);
             lblCatagory.Name = "lblCatagory";
             lblCatagory.Size = new Size(169, 25);
             lblCatagory.TabIndex = 10;
@@ -88,7 +92,7 @@
             // 
             cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(452, 177);
+            cmbCategory.Location = new Point(489, 168);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(182, 33);
             cmbCategory.TabIndex = 11;
@@ -97,7 +101,7 @@
             // lblOperation
             // 
             lblOperation.AutoSize = true;
-            lblOperation.Location = new Point(452, 244);
+            lblOperation.Location = new Point(489, 214);
             lblOperation.Name = "lblOperation";
             lblOperation.Size = new Size(143, 25);
             lblOperation.TabIndex = 12;
@@ -108,7 +112,7 @@
             // 
             cmbOperation.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbOperation.FormattingEnabled = true;
-            cmbOperation.Location = new Point(452, 301);
+            cmbOperation.Location = new Point(489, 242);
             cmbOperation.Name = "cmbOperation";
             cmbOperation.Size = new Size(182, 33);
             cmbOperation.TabIndex = 13;
@@ -117,7 +121,7 @@
             // lblFirstNumber
             // 
             lblFirstNumber.AutoSize = true;
-            lblFirstNumber.Location = new Point(317, 395);
+            lblFirstNumber.Location = new Point(387, 307);
             lblFirstNumber.Name = "lblFirstNumber";
             lblFirstNumber.Size = new Size(115, 25);
             lblFirstNumber.TabIndex = 14;
@@ -126,7 +130,7 @@
             // lblSecondNumber
             // 
             lblSecondNumber.AutoSize = true;
-            lblSecondNumber.Location = new Point(595, 395);
+            lblSecondNumber.Location = new Point(616, 307);
             lblSecondNumber.Name = "lblSecondNumber";
             lblSecondNumber.Size = new Size(151, 25);
             lblSecondNumber.TabIndex = 15;
@@ -134,7 +138,7 @@
             // 
             // btnCalculate
             // 
-            btnCalculate.Location = new Point(387, 498);
+            btnCalculate.Location = new Point(430, 494);
             btnCalculate.Name = "btnCalculate";
             btnCalculate.Size = new Size(112, 34);
             btnCalculate.TabIndex = 16;
@@ -144,7 +148,7 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(574, 498);
+            btnClear.Location = new Point(596, 494);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(112, 34);
             btnClear.TabIndex = 17;
@@ -152,11 +156,53 @@
             btnClear.UseVisualStyleBackColor = true;
             btnClear.Click += btnClear_Click;
             // 
+            // cmbTo
+            // 
+            cmbTo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTo.FormattingEnabled = true;
+            cmbTo.Location = new Point(613, 424);
+            cmbTo.Name = "cmbTo";
+            cmbTo.Size = new Size(154, 33);
+            cmbTo.TabIndex = 18;
+            // 
+            // cmbFrom
+            // 
+            cmbFrom.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFrom.FormattingEnabled = true;
+            cmbFrom.Location = new Point(384, 424);
+            cmbFrom.Name = "cmbFrom";
+            cmbFrom.Size = new Size(143, 33);
+            cmbFrom.TabIndex = 19;
+            cmbFrom.SelectedIndexChanged += cmbFrom_SelectedIndexChanged;
+            // 
+            // lblFrom
+            // 
+            lblFrom.AutoSize = true;
+            lblFrom.Location = new Point(384, 396);
+            lblFrom.Name = "lblFrom";
+            lblFrom.Size = new Size(54, 25);
+            lblFrom.TabIndex = 20;
+            lblFrom.Text = "From";
+            lblFrom.Click += label1_Click;
+            // 
+            // lblTo
+            // 
+            lblTo.AutoSize = true;
+            lblTo.Location = new Point(613, 396);
+            lblTo.Name = "lblTo";
+            lblTo.Size = new Size(30, 25);
+            lblTo.TabIndex = 21;
+            lblTo.Text = "To";
+            // 
             // calculator
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1143, 705);
+            ClientSize = new Size(1196, 705);
+            Controls.Add(lblTo);
+            Controls.Add(lblFrom);
+            Controls.Add(cmbFrom);
+            Controls.Add(cmbTo);
             Controls.Add(btnClear);
             Controls.Add(btnCalculate);
             Controls.Add(lblSecondNumber);
@@ -189,5 +235,9 @@
         private Label lblSecondNumber;
         private Button btnCalculate;
         private Button btnClear;
+        private ComboBox cmbTo;
+        private ComboBox cmbFrom;
+        private Label lblFrom;
+        private Label lblTo;
     }
 }
