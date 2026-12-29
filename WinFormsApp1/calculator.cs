@@ -287,6 +287,192 @@ namespace WinFormsApp1
             }
         }
 
+        private double convertLength(string fromUnit, string toUnit, double value)
+        {
+            double meters = 0;
+
+            switch (fromUnit)
+            {
+                case "Meter":
+                    meters = value;
+                    break;
+
+                case "Kilometer":
+                    meters = value * 1000;
+                    break;
+
+                case "Centimeter":
+                    meters = value / 100;
+                    break;
+
+                case "Millimeter":
+                    meters = value / 1000;
+                    break;
+
+                case "Mile":
+                    meters = value * 1609.344;
+                    break;
+
+                case "Foot":
+                    meters = value * 0.3048;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid source length unit!");
+            }
+
+            switch (toUnit)
+            {
+                case "Meter":
+                    return meters;
+
+                case "Kilometer":
+                    return meters / 1000;
+
+                case "Centimeter":
+                    return meters * 100;
+
+                case "Millimeter":
+                    return meters * 1000;
+
+                case "Mile":
+                    return meters / 1609.344;
+
+                case "Foot":
+                    return meters / 0.3048;
+
+                default:
+                    throw new ArgumentException("Invalid target length unit!");
+            }
+        }
+
+        private double convertMass(string fromUnit, string toUnit, double value)
+        {
+            double kilograms = 0;
+
+            switch (fromUnit)
+            {
+                case "Kilogram":
+                    kilograms = value;
+                    break;
+
+                case "Gram":
+                    kilograms = value / 1000;
+                    break;
+
+                case "Milligram":
+                    kilograms = value / 1000000;
+                    break;
+
+                case "Pound":
+                    kilograms = value * 0.45359237;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid source mass unit!");
+            }
+
+            switch (toUnit)
+            {
+                case "Kilogram":
+                    return kilograms;
+
+                case "Gram":
+                    return kilograms * 1000;
+
+                case "Milligram":
+                    return kilograms * 1000000;
+
+                case "Pound":
+                    return kilograms / 0.45359237;
+
+                default:
+                    throw new ArgumentException("Invalid target mass unit!");
+            }
+        }
+
+        private double convertTemperature(string fromUnit, string toUnit, double value)
+        {
+            double celsius = 0;
+
+            switch (fromUnit)
+            {
+                case "Celsius":
+                    celsius = value;
+                    break;
+
+                case "Fahrenheit":
+                    celsius = (value - 32) * 5 / 9;
+                    break;
+
+                case "Kelvin":
+                    celsius = value - 273.15;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid source temperature unit!");
+            }
+
+            switch (toUnit)
+            {
+                case "Celsius":
+                    return celsius;
+
+                case "Fahrenheit":
+                    return (celsius * 9 / 5) + 32;
+
+                case "Kelvin":
+                    return celsius + 273.15;
+
+                default:
+                    throw new ArgumentException("Invalid target temperature unit!");
+            }
+        }
+
+        private double convertTime(string fromUnit, string toUnit, double value)
+        {
+            double seconds = 0;
+
+            switch (fromUnit)
+            {
+                case "Second":
+                    seconds = value;
+                    break;
+
+                case "Minute":
+                    seconds = value * 60;
+                    break;
+
+                case "Hour":
+                    seconds = value * 3600;
+                    break;
+
+                case "Day":
+                    seconds = value * 86400;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid source time unit!");
+            }
+
+            switch (toUnit)
+            {
+                case "Second":
+                    return seconds;
+
+                case "Minute":
+                    return seconds / 60;
+
+                case "Hour":
+                    return seconds / 3600;
+
+                case "Day":
+                    return seconds / 86400;
+
+                default:
+                    throw new ArgumentException("Invalid target time unit!");
+            }
+        }
 
         private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
