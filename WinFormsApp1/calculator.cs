@@ -269,37 +269,6 @@ namespace WinFormsApp1
         }
 
 
-        //public static double trigonometry(string operation, double angle)
-        //{
-        //    // Convert degrees to radians
-        //    double radians = angle * Math.PI / 180.0;
-
-        //    switch (operation)
-        //    {
-        //        case "sin":
-        //            return Math.Sin(radians);
-
-        //        case "cos":
-        //            return Math.Cos(radians);
-
-        //        case "tan":
-        //            if (Math.Abs(Math.Cos(radians)) < 1e-12)
-        //                throw new ArgumentException("Tangent is undefined at this angle!");
-
-        //            return Math.Tan(radians);
-
-        //        case "cot":
-        //            if (Math.Abs(Math.Sin(radians)) < 1e-12)
-        //                throw new ArgumentException("Cotangent is undefined at this angle!");
-
-        //            return Math.Cos(radians) / Math.Sin(radians);
-
-        //        default:
-        //            throw new ArgumentException("Unknown trigonometric operation!");
-        //    }
-        //}
-
-
         public static double powersAndLogarithms(
             string operation, double num1, double num2)
         {
